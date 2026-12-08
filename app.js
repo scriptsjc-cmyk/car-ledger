@@ -41,8 +41,16 @@ async function idb(store, mode, fn) {
     tx.onerror = () => reject(tx.error);
   });
 }
-const getAsset = (id) => idb("assets", "readonly", (s) => s.get(id));
-const putAsset = (id, a) => idb("assets", "readwrite", (s) => s.put(a, id));
+// Files are kept as raw bytes: Safari is unreliable at storing Blobs in IndexedDB.
+async function getAsset(id) {
+  const a = await idb("assets", "readonly", (s) => s.get(id));
+  if (!a) return null;
+  return { type: a.type, blob: a.blob || new Blob([a.buf], { type: a.type }) };
+}
+async function putAsset(id, a) {
+  const buf = a.buf || await a.blob.arrayBuffer();
+  return idb("assets", "readwrite", (s) => s.put({ type: a.type, buf }, id));
+}
 
 let L = { cars: [], costs: [], docs: [], settings: [], scanLinks: {}, box: DEFAULT_BOX, lastSync: null };
 async function load() {
@@ -296,7 +304,8 @@ function renderSettings() {
     <div class="card form">
       <h3>Backups</h3>
       <p class="small-text muted">Everything is saved on this phone. Export a backup now and then, and keep it somewhere safe (Files or iCloud).</p>
-      <label class="btn" style="text-align:center;color:var(--text)">Import a ledger backup<input type="file" id="importFile" accept=".json,application/json" class="hidden"></label>
+      <label class="btn" style="text-align:center;color:var(--text);position:relative;overflow:hidden">Import a ledger backup
+        <input type="file" id="importFile" style="position:absolute;inset:0;opacity:0;font-size:0;width:100%;height:100%"></label>
       <button class="btn" data-action="export">Export a backup</button>
       <div class="small-text muted">${L.cars.length} cars, ${L.costs.length} costs, ${L.docs.length} files on this phone.</div>
     </div>`;
@@ -316,7 +325,7 @@ function renderSettings() {
 function dataUrlToBlob(url) {
   const m = /^data:([^;,]*)[^,]*,(.*)$/s.exec(url || "");
   if (!m) return null;
-  const bin = atob(m[2]), bytes = new Uint8Array(bin.length);
+  const bin = atob(m[2].replace(/\s+/g, "")), bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return new Blob([bytes], { type: m[1] || "application/octet-stream" });
 }
@@ -325,8 +334,12 @@ const blobToDataUrl = (blob) => new Promise((res) => { const r = new FileReader(
 // Upsert by id, so importing the same backup twice changes nothing.
 async function importFile(file) {
   if (!file) return;
+  toast("Importing…");
+  try { await importBackup(file); } catch (e) { toast(`Import failed: ${e && e.message ? e.message : e}`); }
+}
+async function importBackup(file) {
   let b;
-  try { b = JSON.parse(await file.text()); } catch (_) { toast("That file isn't a ledger backup."); return; }
+  try { b = JSON.parse(await file.text()); } catch (_) { toast("That file isn't a ledger backup (it isn't JSON)."); return; }
   if (!b || !Array.isArray(b.cars)) { toast("That file isn't a ledger backup (no cars)."); return; }
   for (const [id, a] of Object.entries(b.assets || {})) {
     const blob = a && dataUrlToBlob(a.dataUrl);
