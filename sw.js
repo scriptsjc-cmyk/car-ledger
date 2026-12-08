@@ -1,5 +1,5 @@
 // Keeps the ledger app on the phone so it opens with no signal and no box. Bump VERSION on every change.
-const VERSION = "ledger-v1";
+const VERSION = "ledger-v2";
 const FILES = ["./", "index.html", "app.js", "style.css", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {

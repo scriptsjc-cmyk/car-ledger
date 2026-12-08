@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101a2e"/><stop offset="1" stop-color="#05070c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".62" r=".55">
+      <stop offset="0" stop-color="#4f8cff" stop-opacity=".45"/><stop offset="1" stop-color="#4f8cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="car" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#4f8cff"/><stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f2a93b"/>
+    </linearGradient>
+    <filter id="neon" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <!-- circuit traces -->
+  <g stroke="#4f8cff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M40 110 H130 L160 140 H230"/><path d="M472 96 H400 L372 124 H320"/>
+    <path d="M40 440 H120 L146 414 H200"/><path d="M472 430 H380 L356 406 H300"/>
+  </g>
+  <g fill="#22d3ee" fill-opacity=".7"><circle cx="230" cy="140" r="7"/><circle cx="320" cy="124" r="7"/><circle cx="200" cy="414" r="7"/><circle cx="300" cy="406" r="7"/></g>
+  <!-- road -->
+  <path d="M70 372 H442" stroke="#2c323b" stroke-width="6" stroke-linecap="round"/>
+  <!-- car -->
+  <g filter="url(#neon)" fill="none" stroke="url(#car)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M88 330 C88 300 104 290 136 284 L190 232 C206 218 222 212 248 212 H306 C330 212 346 220 362 236 L404 280 C432 286 444 298 444 322 V338 H408 M136 338 H88 V330 M188 338 H352"/>
+    <path d="M206 276 L236 244 H290 V276 Z M310 244 H330 C340 244 348 248 356 256 L374 276 H310 Z" stroke-width="9"/>
+  </g>
+  <g filter="url(#neon)">
+    <circle cx="162" cy="340" r="30" fill="#05070c" stroke="url(#car)" stroke-width="12"/>
+    <circle cx="380" cy="340" r="30" fill="#05070c" stroke="url(#car)" stroke-width="12"/>
+  </g>
+  <circle cx="162" cy="340" r="9" fill="#22d3ee"/><circle cx="380" cy="340" r="9" fill="#a855f7"/>
+  <!-- AI sparkle -->
+  <g filter="url(#neon)" fill="#ffffff">
+    <path d="M392 120 C396 150 406 160 436 164 C406 168 396 178 392 208 C388 178 378 168 348 164 C378 160 388 150 392 120 Z"/>
+    <path d="M440 214 C442 228 446 232 460 234 C446 236 442 240 440 254 C438 240 434 236 420 234 C434 232 438 228 440 214 Z" fill-opacity=".85"/>
+  </g>
+  <!-- pound coin -->
+  <g filter="url(#neon)">
+    <circle cx="112" cy="196" r="52" fill="url(#gold)"/>
+  </g>
+  <circle cx="112" cy="196" r="42" fill="none" stroke="#b9791d" stroke-width="4"/>
+  <text x="112" y="218" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="64" fill="#5a3a06">£</text>
+</svg>
