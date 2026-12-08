@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-title" content="Ledger">
+  <meta name="theme-color" content="#0f1216">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>Car Ledger</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brand">Car Ledger</div>
+    <button class="btn small" data-action="sync">Sync with box</button>
+  </header>
+
+  <main>
+    <section id="view-stock" class="view active"></section>
+    <section id="view-car" class="view"></section>
+    <section id="view-form" class="view"></section>
+    <section id="view-settings" class="view"></section>
+  </main>
+
+  <nav class="tabbar">
+    <button data-view="stock" class="active"><span class="ico">£</span>Stock</button>
+    <button data-action="newCar"><span class="ico">＋</span>Add car</button>
+    <button data-view="settings"><span class="ico">⚙</span>Settings</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
